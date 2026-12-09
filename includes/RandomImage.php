@@ -1,5 +1,13 @@
 <?php
 
+if ( class_exists( \Title::class ) && /* < 1.40 */
+	!class_exists( 'MediaWiki\\Title\\Title', false ) ) {
+	class_alias(
+		\Title::class,
+		'MediaWiki\\Title\\Title'
+	);
+}
+
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Revision\RevisionAccessException;
 use MediaWiki\Revision\SlotRecord;
@@ -206,7 +214,7 @@ class RandomImage {
 	protected function pickFromDatabase() {
 		global $wgRandomImageStrict;
 
-		$dbr = MediaWikiServices::getInstance()->getDBLoadBalancer()->getConnection( DB_REPLICA );
+		$dbr = self::getReadingConnect();
 
 		$tables = [ 'page' ];
 		$conds = [
@@ -291,4 +299,13 @@ class RandomImage {
 		return true;
 	}
 
+	private static function getReadingConnect() {
+		if ( method_exists( '\MediaWiki\MediaWikiServices', 'getConnectionProvider' ) ) {
+			$cp = MediaWikiServices::getInstance()->getConnectionProvider();
+			return $cp->getReplicaDatabase();
+		} else {
+			$lb = MediaWikiServices::getInstance()->getDBLoadBalancer();
+			return $lb->getMaintenanceConnectionRef( DB_REPLICA );
+		}
+	}
 }
