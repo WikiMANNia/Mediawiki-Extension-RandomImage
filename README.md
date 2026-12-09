@@ -1,7 +1,8 @@
 RANDOM IMAGE EXTENSION
 
-	Version 1.5
+	Version 1.6
 	© 2006-2007 Rob Church
+	© 2026 WikiMANNia
 
 This is free software licenced under the GNU General Public Licence. Please
 see http://www.gnu.org/copyleft/gpl.html for further details, including the
@@ -19,7 +20,7 @@ from the image description page.
 
 == Requirements ==
 
-This version of the RandomImage extension requires MediaWiki 1.27.0 or above.
+This version of the RandomImage extension requires MediaWiki 1.35.0 or above.
 
 == Installation ==
 
@@ -88,6 +89,12 @@ the extension file). This will affect all users, and might incur additional
 overhead on pageviews.
 
 == Change log ==
+9 December 2026
+Version 1.6.0
+	use private static function getReadingConnect() for compatibility
+	use if ( class_exists( \Title::class ) for compatibility
+	1.35 or newer is required.
+
 19 September 2017
 Version 1.5.1
 	Deprecated DB_SLAVE constant changed to DB_REPLICA, thus at least MediaWiki
